@@ -1,0 +1,94 @@
+{% extends 'accounts/base.html' %}
+
+<title>
+  {% block title %}
+    All Users
+  {% endblock %}
+</title>
+{% if is_admin %}
+  {% block content %}
+    <div class="d-flex justify-content-end">
+      <a href="{% url 'admin_logout' %}" class="mt-2 btn btn-outline-danger">Logout</a>
+    </div>
+    <h3 class="ms-4 me-5 mb-4 mt-3">All Users</h3>
+    {% for r in recent_movies %}
+      <p>{{ r.name }}</p>
+    {% endfor %}
+    <div class="row">
+      <div class="col-12">
+        {% if users %}
+          <div class="card bg-light ms-4 me-5 mb-4">
+            <div class="card-header">User Records</div>
+            <div class="card-body">
+              <p class="card-text">
+                <div class="container">
+                  <div class="row justify-content-end">
+                    <div class="col-md-4">
+                      <div class="search-container">
+                        <form action="" method="get" class="d-flex">
+  <input value="{{request.GET.q}}" 
+         type="text" 
+         name="q" 
+         class="form-control search-input me-2" 
+         placeholder="Search..." />
+         
+  <button class="btn btn-primary" type="submit">Search</button>
+</form>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="table-responsive">
+                  <table class="table table-hover">
+                    <thead>
+                      <tr class="table-light">
+                        {% comment %} <th scope="col">ID</th> {% endcomment %}
+                        <th scope="col">NAME</th>
+                        <th scope="col">EMAIL</th>
+                        <th scope="col">ACTIONS</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {% for u in users %}
+                        <tr>
+                          {% comment %} <th scope="row">{{ u.id }}</th> {% endcomment %}
+                          <td>{{ u.first_name }}</td>
+                          <td>{{ u.email }}</td>
+                          <td>
+                            <a class="btn btn-warning btn-sm" href="{% url 'edit' u.id %}">Edit</a>
+                            <a class="btn btn-danger btn-sm" href="{% url 'delete' u.id %}">Delete</a>
+                          </td>
+                        </tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+                  <div class="btn-toolbar" role="toolbar" aria-label="Toolbar with button groups">
+                    <div>
+                      <ul class="pagination">
+                        {% comment %} <li class="page-item disabled">
+                          <a class="page-link" href="#">&laquo;</a>
+                        </li> {% endcomment %}
+                        {% for i in users.paginator.page_range %}
+                          <li class="page-item active">
+                            <a class="page-link" href="?page={{ i }}&q={{request.GET.q}}"><span>{{ i }}</span></a>
+                          </li>
+                        {% endfor %}
+                        {% comment %} <li class="page-item">
+                          <a class="page-link" href="#">&raquo;</a>
+                        </li> {% endcomment %}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </p>
+            </div>
+          </div>
+        {% else %}
+          <h5 class="alert alert-primary ms-4 me-4">No User Records</h5>
+        {% endif %}
+      </div>
+    </div>
+  {% endblock %}
+{% else %}
+  <h1>Not Authorised</h1>
+{% endif %}

@@ -1,0 +1,56 @@
+{% extends 'accounts/base.html' %}
+
+<title>
+  {% block title %}Add User{% endblock %}
+</title>
+
+{% block content %}
+<div class="vh-100 d-flex justify-content-center align-items-center">
+  <div class="card p-4 shadow w-50">
+    <h3 class="text-center mb-4">Add User</h3>
+    <form method="post">
+      {% csrf_token %}
+
+      {% if message %}
+        <div class="alert alert-danger text-center">{{ message }}</div>
+      {% endif %}
+
+     
+      <div class="mb-3 text-start">
+        <label class="form-label" for="name">Name</label>
+        <input type="text" name="name" id="name" class="form-control" 
+               required>
+      </div>
+
+      
+      <div class="mb-3 text-start">
+        <label class="form-label" for="email">Email</label>
+        <input type="email" name="email" id="email" class="form-control" 
+                required>
+      </div>
+
+      
+      <div class="mb-3 text-start">
+        <label class="form-label" for="password">Password</label>
+        <input type="password" name="password" id="password" class="form-control">
+      </div>
+
+{% comment %}       
+      <div class="form-check mb-2 text-start">
+        <input type="checkbox" name="is_active" id="is_active" class="form-check-input"
+               {% if user.is_active %} checked {% endif %}>
+        <label class="form-check-label" for="is_active">Active</label>
+      </div>
+
+     
+      <div class="form-check mb-4 text-start">
+        <input type="checkbox" name="is_admin" id="is_admin" class="form-check-input"
+               {% if user.is_superuser %} checked {% endif %}>
+        <label class="form-check-label" for="is_admin">Admin</label>
+      </div> {% endcomment %}
+
+      <button type="submit" class="btn btn-success w-100">Save Changes</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
