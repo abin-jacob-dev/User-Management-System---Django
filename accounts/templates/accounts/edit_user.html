@@ -19,7 +19,7 @@
       <div class="mb-3 text-start">
         <label class="form-label" for="name">Name</label>
         <input type="text" name="name" id="name" class="form-control" 
-               value="{{ user.first_name }}" required>
+               value="{{user.first_name}}" required>
       </div>
 
       
@@ -27,13 +27,16 @@
         <label class="form-label" for="email">Email</label>
         <input type="email" name="email" id="email" class="form-control" 
                value="{{ user.email }}" required>
+               {% if form.email.errors %}
+                          <div class="text-danger">{{ form.email.errors.0 }}</div>
+                        {% endif %}
       </div>
 
       
-      <div class="mb-3 text-start">
+      {% comment %} <div class="mb-3 text-start">
         <label class="form-label" for="password">Password</label>
         <input type="password" name="password" id="password" class="form-control">
-      </div>
+      </div> {% endcomment %}
 {% comment %} 
       
       <div class="form-check mb-2 text-start">

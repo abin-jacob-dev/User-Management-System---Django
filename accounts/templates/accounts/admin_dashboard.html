@@ -8,7 +8,7 @@
 {% if is_admin %}
   {% block content %}
     <div class="d-flex justify-content-end">
-      <a href="{% url 'admin_logout' %}" class="mt-2 btn btn-outline-danger">Logout</a>
+      <a href="{% url 'admin-logout' %}" class="mt-2 btn btn-outline-danger">Logout</a>
     </div>
     <h3 class="ms-4 me-5 mb-4 mt-3">All Users</h3>
     {% for r in recent_movies %}
@@ -56,7 +56,7 @@
                           <td>{{ u.email }}</td>
                           <td>
                             <a class="btn btn-warning btn-sm" href="{% url 'edit' u.id %}">Edit</a>
-                            <a class="btn btn-danger btn-sm" href="{% url 'delete' u.id %}">Delete</a>
+                            <a class="btn btn-danger btn-sm" href="{% url 'delete' u.id %}" onclick="return confirm('Are you sure you want to delete ?')">Delete</a>
                           </td>
                         </tr>
                       {% endfor %}

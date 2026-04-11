@@ -27,6 +27,9 @@
         <label class="form-label" for="email">Email</label>
         <input type="email" name="email" id="email" class="form-control" 
                 required>
+                {% if form.email.errors %}
+                          <div class="text-danger">{{ form.email.errors.0 }}</div>
+                        {% endif %}
       </div>
 
       
