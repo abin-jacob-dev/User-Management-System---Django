@@ -6,6 +6,10 @@
 [![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-purple)](https://getbootstrap.com/)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
+
+[User Management System](https://github.com/user-attachments/assets/ea86b28d-2b83-43c9-ba15-be1855b157d7)
+
+
 A comprehensive **User Management System** built with Django that provides separate interfaces for regular users and administrators. Regular users can sign up, log in, and access a personalized home page. Administrators have a dedicated dashboard to manage all users – they can view, search, add, edit, and delete user accounts. The system leverages Django’s built-in authentication framework and includes features like pagination, search, and session management.
 
 ---
